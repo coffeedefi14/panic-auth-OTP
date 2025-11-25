@@ -32,7 +32,7 @@ const cfg: Config = {
   otpExpirySeconds: Number(process.env.OTP_EXPIRY_SECONDS),
   otpLength: Number(process.env.OTP_LENGTH),
   redisUrl: process.env.REDIS_URL,
-  requireMailgun: NODE_ENV === "production",
+  requireMailgun: NODE_ENV === "testing" || NODE_ENV === "production",
   otpHashSecret: process.env.OTP_HASH_SECRET || "default-secret",
 };
 
