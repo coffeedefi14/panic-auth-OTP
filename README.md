@@ -20,7 +20,7 @@ Production-minded OTP email microservice skeleton using Mailgun + GoDaddy DNS.
 - Standard route: `/otp/verify`
   - Verifies OTP and returns success/failure.
 
-## Frontend Experience
+## Test Frontend Experience
 
 - Dark-red panic screen with countdown (30 seconds).
 - User clicks **"Send Login Code"** → triggers backend `/otp/request`.
