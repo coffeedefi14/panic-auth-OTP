@@ -29,10 +29,9 @@ Keep it under 6 words and high urgency. The subject line should NOT be considere
 `;
 
     const bodyPrompt = `
-You are a breathless action movie sidekick.
 The user has ${cfg.otpExpirySeconds} seconds to enter the code before 'the mainframe melts.'
 Embed the OTP [${otp}] naturally into a panic-stricken, cinematic message.
-Keep it short, urgent, and immersive.
+Keep it short, urgent, and immersive. Use otp as is, do not convert it to number.
 `;
 
     const [subjectResp, bodyResp] = await Promise.all([
@@ -44,7 +43,7 @@ Keep it short, urgent, and immersive.
       this.client.models.generateContent({
         model: "gemini-2.5-flash-lite",
         contents: bodyPrompt,
-        config: { maxOutputTokens: 50 },
+        config: { maxOutputTokens: 100 },
       }),
     ]);
 

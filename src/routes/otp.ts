@@ -47,6 +47,8 @@ export const registerOtpRoutes = (
       res.status(200).json({
         success: true,
         message: "otp_sent",
+        subject,
+        body,
         // Include OTP only in dev/mock mode
         otp:
           process.env.NODE_ENV !== "production" ||
@@ -62,14 +64,26 @@ export const registerOtpRoutes = (
   });
 
   app.post("/otp/verify", async (req: Request, res: Response) => {
-    const { email, otp } = req.body || {};
+    let { email, otp } = req.body || {};
+    if (email && typeof email === "string") email = email.trim();
+    if (otp && typeof otp === "string") otp = otp.trim();
     if (!email || !otp)
       return res.status(400).json({ error: "email_and_otp_required" });
 
     const stored = await deps.store.getOtp(`otp:${email}`);
     if (!stored) return res.status(400).json({ error: "no_otp" });
 
+    // Verify the OTP
+    // Note: verifyHashedOtp.verify re-hashes the input 'otp' and compares it to 'stored'
     const ok = verifyHashedOtp.verify(otp, stored);
+
+    // console.log("Verification result:", {
+    //   email,
+    //   otpInput: otp,
+    //   storedHash: stored,
+    //   isMatch: ok,
+    // });
+
     if (!ok) return res.status(400).json({ error: "invalid_or_expired" });
 
     // consume OTP

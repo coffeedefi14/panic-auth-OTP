@@ -4,8 +4,10 @@ window.addEventListener("DOMContentLoaded", () => {
   const emailInput = document.getElementById("email");
   const panicScreen = document.getElementById("panicScreen");
   const countdownEl = document.getElementById("countdown");
-  const panicMessage = document.getElementById("panicMessage");
-  const otpInput = document.getElementById("otpInput");
+  const llmSubjectEl = document.getElementById("llmSubject");
+  const llmBodyEl = document.getElementById("llmBody");
+  const verifySection = document.getElementById("verifySection");
+  const loadingOverlay = document.getElementById("loadingOverlay");
   const statusEl = document.getElementById("status");
 
   let countdownTimer = null;
@@ -14,13 +16,19 @@ window.addEventListener("DOMContentLoaded", () => {
     const email = emailInput.value;
     if (!email) return alert("Enter email");
 
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return alert("Please enter a valid email address");
+    }
+
     sendOtpBtn.disabled = true;
     panicScreen.classList.remove("hidden");
     emailInput.disabled = true;
-    panicMessage.textContent = "Preparing...";
+
     let otp;
 
     try {
+      loadingOverlay.classList.remove("hidden");
       // 1. Request OTP from backend (server generates and stores OTP)
       const res = await fetch("/otp/request", {
         method: "POST",
@@ -35,7 +43,8 @@ window.addEventListener("DOMContentLoaded", () => {
       otp = data.otp; // backend must return OTP in dev / mock mode
       //console.log("otp response data", data);
 
-      panicMessage.textContent = data.message || `Enter ${otp} now!`;
+      llmSubjectEl.textContent = data.subject || `Enter ${otp} now!`;
+      llmBodyEl.textContent = data.body || `Enter ${otp} now!`;
 
       // Start countdown
       let timeLeft = data.expirySeconds || 30; // fallback to 5 minutes if env not set
@@ -48,6 +57,10 @@ window.addEventListener("DOMContentLoaded", () => {
           statusEl.textContent = "Time expired! Request a new code.";
         }
       }, 1000);
+      // Show verify section after OTP is generated
+      panicScreen.classList.remove("hidden");
+      verifySection.classList.remove("hidden");
+      loadingOverlay.classList.add("hidden");
     } catch (err) {
       console.error(err);
       alert("Error sending OTP");
@@ -67,10 +80,9 @@ window.addEventListener("DOMContentLoaded", () => {
         body: JSON.stringify({ email, otp }),
       });
       const data = await res.json();
-      if (data.valid) {
+      if (data.success) {
         clearInterval(countdownTimer);
         statusEl.textContent = "Success! Mission accomplished.";
-        panicMessage.textContent = "";
         panicScreen.style.background = "green";
       } else {
         statusEl.textContent = "Incorrect code! Try again.";
