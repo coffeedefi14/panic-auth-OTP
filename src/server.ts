@@ -12,7 +12,13 @@ dotenv.config();
 
 const app = express();
 app.use(bodyParser.json());
-app.use(express.static(path.join(__dirname, "../frontend")));
+// Serve frontend from src/frontend
+app.use(express.static(path.join(__dirname, "frontend")));
+
+// Optional: fallback for SPA routing
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "frontend", "index.html"));
+});
 
 // Simple structured logger
 const log = (level: string, msg: string, meta?: any) => {

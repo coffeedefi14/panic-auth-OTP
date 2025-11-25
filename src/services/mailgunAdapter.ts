@@ -1,4 +1,3 @@
-import fetch from "node-fetch";
 import cfg from "../config";
 
 type MailgunConfig = {

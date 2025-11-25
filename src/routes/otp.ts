@@ -2,6 +2,7 @@ import { Application, Request, Response } from "express";
 import { generateOtp, verifyHashedOtp } from "../services/otpService";
 import { MailgunAdapter } from "../services/mailgunAdapter";
 import { LlmOtpService } from "../services/llmOtpService";
+import cfg from "../config";
 
 type Store = {
   setOtp: (key: string, hashed: string, ttlSeconds: number) => Promise<void>;
@@ -43,7 +44,17 @@ export const registerOtpRoutes = (
       // send via Mailgun
       await deps.mailer.sendEmail(email, subject, body);
 
-      res.json({ success: true, message: "otp_sent" });
+      res.status(200).json({
+        success: true,
+        message: "otp_sent",
+        // Include OTP only in dev/mock mode
+        otp:
+          process.env.NODE_ENV !== "production" ||
+          process.env.MAILGUN_MOCK === "true"
+            ? otp
+            : undefined,
+        expirySeconds: cfg.otpExpirySeconds,
+      });
     } catch (err) {
       console.error("OTP request error:", err);
       res.status(502).json({ error: "otp_request_failed" });
