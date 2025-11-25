@@ -38,3 +38,5 @@ Frontend is served from `/frontend` folder.
 - `MAILGUN_MOCK=false` in production to send real emails.
 
 See `docs/PRODUCTION.md` for detailed instructions.
+
+![Demo](docs/assets/demo.gif)
