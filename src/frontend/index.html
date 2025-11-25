@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Action OTP Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="container">
+    <h1>Login</h1>
+    <input id="email" type="email" placeholder="Enter your email" />
+    <button id="sendOtpBtn">Send Login Code</button>
+
+    <div id="panicScreen" class="hidden">
+      <h2 id="countdown">60</h2>
+      <p id="panicMessage">Preparing...</p>
+      <input id="otpInput" type="text" placeholder="Enter OTP" />
+      <button id="verifyBtn">Verify OTP</button>
+      <p id="status"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
