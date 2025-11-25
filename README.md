@@ -22,8 +22,8 @@ Production-minded OTP email microservice skeleton using Mailgun + GoDaddy DNS.
 
 ## Frontend Experience
 
-- Dark-red panic screen with countdown (60 seconds).
-- User clicks **"Send Login Code"** → triggers backend `/otp/request-llm`.
+- Dark-red panic screen with countdown (30 seconds).
+- User clicks **"Send Login Code"** → triggers backend `/otp/request`.
 - Email received with dynamic action-movie style OTP message.
 - User types OTP → verified via `/otp/verify`.
 
@@ -37,6 +37,6 @@ Frontend is served from `/frontend` folder.
   - Optional: `GOOGLE_GENAI_API_KEY` to enable cinematic LLM OTP messages
 - `MAILGUN_MOCK=false` in production to send real emails.
 
-See `docs/PRODUCTION.md` for detailed instructions.
+See `docs/production.md` for detailed instructions.
 
 ![Demo](docs/assets/demo.gif)
